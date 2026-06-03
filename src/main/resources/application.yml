@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: flight-booking-system
+
+server:
+  port: 8080
+
+# Springdoc / Swagger config
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
