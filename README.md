@@ -14,7 +14,7 @@ A Spring Boot REST API for booking flight tickets with strict overbooking preven
 
 ### Prerequisites
 
-- **Java 17+** installed (`java -version` to verify)
+- **Java 25+** installed (`java -version` to verify)
 - **Maven 3.9+** installed (`mvn -version` to verify)
 
 ### Step-by-Step
@@ -209,3 +209,22 @@ curl -X POST http://localhost:8080/api/v1/bookings \
   }
 }
 ```
+
+---
+
+## Future Improvements
+
+If given more time, the following areas would be enhanced:
+
+1. **Logging** — The current logging is minimal (`log.info` / `log.warn` at key points). Improvements would include:
+   - Structured logging with correlation IDs (e.g., MDC-based request tracing)
+   - Separate log levels per package via `logback-spring.xml` configuration
+   - Request/response logging via a servlet filter for full audit trails
+   - Sensitive field masking (e.g., email) in production log output
+
+2. **Database & Transaction Handling for Distributed Systems** — The current in-memory `ConcurrentHashMap` storage is suitable for a single-instance prototype. For production-grade distributed deployments, improvements would include:
+   - Replacing in-memory storage with a relational database (e.g., PostgreSQL) using Spring Data JPA
+   - Proper `@Transactional` boundaries on the service layer to ensure atomicity of read-check-write operations
+   - Optimistic locking (`@Version`) on the `Flight` entity to prevent overbooking across multiple application instances
+   - Idempotency keys on the booking API to safely handle retries without duplicate bookings
+   - Distributed locking (e.g., Redis-based or database advisory locks) for cross-instance seat reservation coordination
